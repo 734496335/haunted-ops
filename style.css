@@ -1,0 +1,228 @@
+:root {
+  --bg: #0b0e1a;
+  --bg2: #12172b;
+  --stone: #1c2238;
+  --stone-edge: #39406b;
+  --ink: #e8e6df;
+  --dim: #9aa0b8;
+  --ghost: #7dffb0;
+  --pumpkin: #ff8c42;
+  --blood: #ff5470;
+  --fog: #b8c4ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 500px at 80% -100px, #1b2140 0%, var(--bg) 55%) fixed, var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.skyline {
+  position: relative;
+  text-align: center;
+  padding: 48px 16px 8px;
+  overflow: hidden;
+}
+
+.moon {
+  position: absolute;
+  top: 22px;
+  right: 8%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fdf6d8, #e8d98a 70%, #d4c06a);
+  box-shadow: 0 0 42px 10px rgba(250, 240, 190, 0.35);
+}
+
+.fog {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -30px;
+  height: 90px;
+  background: radial-gradient(ellipse at 30% 50%, rgba(184, 196, 255, 0.16), transparent 60%),
+              radial-gradient(ellipse at 70% 40%, rgba(184, 196, 255, 0.12), transparent 60%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  margin: 0;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-shadow: 0 0 18px rgba(125, 255, 176, 0.35);
+}
+
+.tagline { color: var(--dim); margin: 8px 0 0; }
+
+.verdict {
+  margin: 18px auto 0;
+  font-size: 1.15rem;
+  color: var(--ghost);
+}
+
+body.seance-running .verdict::after {
+  content: " 🕯️";
+  animation: candle 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes candle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.stats {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+.stats b { color: var(--pumpkin); font-size: 1.1rem; }
+
+.graveyard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1080px;
+  margin: 26px auto 60px;
+  padding: 0 18px;
+}
+
+.tombstone {
+  background: linear-gradient(180deg, #232a49, var(--stone));
+  border: 2px solid var(--stone-edge);
+  border-radius: 120px 120px 14px 14px;
+  padding: 30px 18px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.tombstone:hover, .tombstone:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--fog);
+  outline: none;
+}
+
+.grave { font-size: 2rem; }
+
+.spirit-name { margin: 8px 0 2px; font-size: 1.15rem; }
+
+.epitaph { margin: 0 0 12px; color: var(--dim); font-style: italic; font-size: 0.85rem; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: #2a3050;
+  color: var(--fog);
+}
+
+.state-resting .badge { background: rgba(125, 255, 176, 0.14); color: var(--ghost); }
+.state-stirring .badge { background: rgba(255, 140, 66, 0.16); color: var(--pumpkin); }
+.state-haunting .badge { background: rgba(255, 84, 112, 0.16); color: var(--blood); }
+
+.state-haunting {
+  border-color: var(--blood);
+  animation: glitch 1.6s steps(2) infinite;
+}
+
+@keyframes glitch {
+  0%, 92% { transform: translate(0, 0); filter: none; }
+  93% { transform: translate(-2px, 1px); filter: hue-rotate(40deg); }
+  96% { transform: translate(2px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+.state-stirring { animation: sway 3.2s ease-in-out infinite; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-0.5deg); }
+  50% { transform: rotate(0.5deg); }
+}
+
+.ectoplasm { margin: 12px 0 8px; color: var(--dim); font-size: 0.9rem; }
+
+.sparkline {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  margin: 6px 0 10px;
+}
+
+.spark { width: 9px; height: 16px; border-radius: 2px; background: #2a3050; }
+.spark.resting { background: var(--ghost); }
+.spark.stirring { background: var(--pumpkin); }
+.spark.haunting { background: var(--blood); }
+
+.spirit-url {
+  font-size: 0.7rem;
+  color: var(--dim);
+  word-break: break-all;
+  opacity: 0.75;
+}
+
+footer {
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.85rem;
+  padding: 0 16px 34px;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 14, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.drawer[hidden] { display: none; }
+
+.drawer-panel {
+  background: var(--bg2);
+  border: 2px solid var(--stone-edge);
+  border-radius: 16px;
+  max-width: 560px;
+  width: calc(100% - 32px);
+  max-height: 80vh;
+  overflow: auto;
+  padding: 22px 24px;
+  position: relative;
+}
+
+.drawer-panel h2 { margin-top: 0; }
+
+.drawer-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.drawer-meta { color: var(--dim); font-size: 0.85rem; word-break: break-all; }
+
+.drawer-list { padding-left: 18px; line-height: 1.7; font-size: 0.92rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .state-haunting, .state-stirring, body.seance-running .verdict::after { animation: none; }
+  .tombstone { transition: none; }
+}

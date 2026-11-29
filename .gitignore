@@ -1,0 +1,3 @@
+# NOTE: .kiro/ must NEVER be ignored — it is required hackathon evidence.
+.DS_Store
+*.log

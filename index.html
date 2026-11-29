@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haunted Ops — a graveyard for service status</title>
+<meta name="description" content="Haunted Ops is a Halloween-themed live status dashboard: healthy services rest in peace, degraded ones stir, and down ones haunt. Built with Kiro for Kiroween 2026.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="skyline">
+  <div class="moon" aria-hidden="true"></div>
+  <h1>🪦 Haunted Ops 👻</h1>
+  <p class="tagline">A graveyard for service status. The healthy rest in peace. The fallen… do not.</p>
+  <p id="verdict" class="verdict">Summoning the spirits…</p>
+  <div class="stats">
+    <span>Active Hauntings: <b id="hauntings">0</b></span>
+    <span>Last séance: <b id="last-seance">—</b></span>
+    <span>Next séance in: <b id="next-seance">—</b></span>
+  </div>
+  <div class="fog" aria-hidden="true"></div>
+</header>
+
+<main id="graveyard" class="graveyard"></main>
+
+<footer>
+  <p>Every 30 seconds the séance runs again — your browser checks each spirit live.
+     Resting 🪦 within 1500&nbsp;ms · Stirring 🌫️ when slow or degraded · Haunting 👻 when down.
+     Click a tombstone for its recent history.</p>
+  <p>Built with Kiro for Kiroween 2026 · Costume Contest · No servers were harmed (one endpoint is cursed on purpose).</p>
+</footer>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <button id="drawer-close" class="drawer-close" aria-label="Close">×</button>
+    <h2 id="drawer-title"></h2>
+    <div id="drawer-body"></div>
+  </div>
+</div>
+
+<noscript><p style="text-align:center;padding:2rem">The spirits cannot speak without JavaScript. Enable JavaScript to attend the séance.</p></noscript>
+<script src="spirits.js"></script>
+<script src="checks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
